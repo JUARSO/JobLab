@@ -1,0 +1,454 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="nav-logo">Job<span class="nav-logo-accent">Lab</span></span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" class="sort-btn">
+        <ion-icon name="funnel-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ranking-content">
+
+  <!-- ── AI Insight Banner ─────────────────────────────────── -->
+  <div class="ai-insight-card">
+    <div class="ai-insight-left">
+      <div class="ai-brain-icon">
+        <ion-icon name="sparkles"></ion-icon>
+      </div>
+      <div class="ai-insight-text">
+        <p class="ai-insight-title">
+          <strong>{{ candidates.length }} candidatos</strong> analizados por IA
+        </p>
+        <p class="ai-insight-sub">
+          {{ topCount }} excepcionales · {{ potentialCount }} potenciales · {{ noMatchCount }} no califican
+        </p>
+      </div>
+    </div>
+    <div class="ai-score-ring-mini">
+      <svg viewBox="0 0 40 40" width="40" height="40">
+        <circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="4"/>
+        <circle cx="20" cy="20" r="16" fill="none" stroke="#fff" stroke-width="4"
+          stroke-linecap="round"
+          stroke-dasharray="100.5"
+          stroke-dashoffset="17"
+          transform="rotate(-90 20 20)"/>
+      </svg>
+      <span class="mini-score">83%</span>
+    </div>
+  </div>
+
+  <!-- ── Filter Tabs ────────────────────────────────────────── -->
+  <div class="filter-tabs-wrap">
+    <div class="filter-tabs">
+      <button
+        *ngFor="let f of filters"
+        class="filter-tab"
+        [class.active]="activeFilter === f.key"
+        [class.discarded-tab]="f.key === 'discarded'"
+        (click)="activeFilter = f.key">
+        <ion-icon [name]="f.icon"></ion-icon>
+        {{ f.label }}
+        <span class="filter-count">{{ getFilterCount(f.key) }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Candidate List ────────────────────────────────────── -->
+  <div class="candidate-list">
+
+    <div *ngIf="filteredCandidates.length === 0" class="empty-state">
+      <ion-icon name="people-outline"></ion-icon>
+      <p>Sin candidatos en esta categoría</p>
+    </div>
+
+    <div
+      class="candidate-card"
+      *ngFor="let c of filteredCandidates; let i = index"
+      [class.card-scheduled]="c.status === 'scheduled'"
+      [class.card-discarded]="c.status === 'discarded'">
+
+      <!-- Rank badge -->
+      <div class="rank-badge" *ngIf="c.category === 'top' && c.status !== 'discarded'">
+        <ion-icon name="trophy-outline"></ion-icon>#{{ i + 1 }}
+      </div>
+
+      <!-- Discarded overlay badge -->
+      <div class="discarded-badge" *ngIf="c.status === 'discarded'">
+        <ion-icon name="close-circle"></ion-icon> Descartado
+      </div>
+
+      <div class="candidate-card-body">
+
+        <!-- Left: score ring + avatar -->
+        <div class="score-ring-col">
+          <div class="ring-wrap" [style.background]="getScoreBg(c.score)">
+            <svg class="progress-ring" viewBox="0 0 70 70" width="70" height="70">
+              <circle cx="35" cy="35" r="28" fill="none" stroke="var(--jl-border)" stroke-width="5"/>
+              <circle
+                cx="35" cy="35" r="28"
+                fill="none"
+                stroke-linecap="round"
+                stroke-width="5"
+                [attr.stroke]="getScoreColor(c.score)"
+                [attr.stroke-dasharray]="CIRCUMFERENCE"
+                [attr.stroke-dashoffset]="getStrokeDashoffset(c.score)"
+                class="ring-progress"/>
+            </svg>
+            <div class="ring-center">
+              <div class="avatar-circle" [style.background]="c.avatarColor">{{ c.initials }}</div>
+            </div>
+            <div class="score-label" [style.color]="getScoreColor(c.score)">{{ c.score }}%</div>
+          </div>
+        </div>
+
+        <!-- Right: candidate info -->
+        <div class="candidate-info-col">
+          <div class="candidate-name-row">
+            <h3 class="candidate-name">{{ c.name }}</h3>
+            <span class="category-pill"
+              [class.cat-top]="c.category === 'top'"
+              [class.cat-potential]="c.category === 'potential'"
+              [class.cat-no-match]="c.category === 'no-match'">
+              {{ getCategoryLabel(c.category) }}
+            </span>
+          </div>
+
+          <p class="candidate-title">{{ c.title }}</p>
+
+          <div class="experience-row">
+            <ion-icon name="time-outline"></ion-icon>
+            <span>{{ c.experience }} años de experiencia</span>
+          </div>
+
+          <div class="skills-row">
+            <span class="jl-skill-tag" *ngFor="let s of c.skills">{{ s }}</span>
+          </div>
+
+          <div class="ai-reason-chip">
+            <div class="ai-reason-icon">
+              <ion-icon name="sparkles-outline"></ion-icon>
+            </div>
+            <p class="ai-reason-text">"{{ c.aiReason }}"</p>
+          </div>
+
+          <!-- Scheduled indicator -->
+          <div class="scheduled-row" *ngIf="c.status === 'scheduled'">
+            <ion-icon name="calendar"></ion-icon>
+            <span>Entrevista: {{ c.interviewDate }}</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── Card Actions Bar ── -->
+      <div class="card-actions">
+        <button class="card-action-btn notes-btn" (click)="openNotesModal(c)">
+          <ion-icon name="document-text-outline"></ion-icon>
+          <span>Notas</span>
+          <span class="note-dot" *ngIf="c.note.trim()"></span>
+        </button>
+        <div class="card-action-divider"></div>
+        <button class="card-action-btn schedule-btn" (click)="scheduleInterview(c)">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <span>{{ c.status === 'scheduled' ? 'Reagendar' : 'Agendar' }}</span>
+        </button>
+        <div class="card-action-divider"></div>
+        <button class="card-action-btn"
+          [class.reject-btn]="c.status !== 'discarded'"
+          [class.restore-btn]="c.status === 'discarded'"
+          (click)="c.status === 'discarded' ? restoreCandidate(c) : openRejectModal(c)">
+          <ion-icon [name]="c.status === 'discarded' ? 'refresh-outline' : 'close-circle-outline'"></ion-icon>
+          <span>{{ c.status === 'discarded' ? 'Restaurar' : 'Rechazar' }}</span>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="jl-bottom-spacer"></div>
+  </div>
+
+</ion-content>
+
+<!-- ── Notes Modal ───────────────────────────────────────────────── -->
+<ion-modal
+  [isOpen]="showNotesModal"
+  (didDismiss)="closeNotesModal()"
+  cssClass="jl-notes-modal">
+  <ng-template>
+    <div class="notes-modal">
+
+      <!-- Header -->
+      <div class="notes-topbar">
+        <h2 class="notes-topbar-title">Ficha del candidato</h2>
+        <button class="notes-close-btn" (click)="closeNotesModal()">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+
+      <div class="notes-scroll">
+
+        <!-- Candidate hero -->
+        <div class="notes-hero">
+          <div class="notes-avatar" [style.background]="noteCandidate?.avatarColor">
+            {{ noteCandidate?.initials }}
+          </div>
+          <div class="notes-hero-info">
+            <h3 class="notes-hero-name">{{ noteCandidate?.name }}</h3>
+            <p class="notes-hero-role">{{ noteCandidate?.title }}</p>
+            <div class="notes-hero-badges">
+              <span class="notes-score-badge" [style.color]="getScoreColor(noteCandidate?.score ?? 0)" [style.background]="getScoreBg(noteCandidate?.score ?? 0)">
+                {{ noteCandidate?.score }}% match
+              </span>
+              <span class="notes-cat-badge"
+                [class.cat-top]="noteCandidate?.category === 'top'"
+                [class.cat-potential]="noteCandidate?.category === 'potential'"
+                [class.cat-no-match]="noteCandidate?.category === 'no-match'">
+                {{ getCategoryLabel(noteCandidate?.category ?? 'no-match') }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info row -->
+        <div class="notes-info-row">
+          <div class="notes-info-chip">
+            <ion-icon name="briefcase-outline"></ion-icon>
+            <div>
+              <p class="notes-info-label">Puesto</p>
+              <p class="notes-info-value">{{ jobTitle }}</p>
+            </div>
+          </div>
+          <div class="notes-info-chip">
+            <ion-icon name="time-outline"></ion-icon>
+            <div>
+              <p class="notes-info-label">Experiencia</p>
+              <p class="notes-info-value">{{ noteCandidate?.experience }} años</p>
+            </div>
+          </div>
+          <div class="notes-info-chip notes-info-chip--skills">
+            <ion-icon name="code-slash-outline"></ion-icon>
+            <div>
+              <p class="notes-info-label">Habilidades</p>
+              <div class="notes-skills-inline">
+                <span *ngFor="let s of noteCandidate?.skills">{{ s }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI reason -->
+        <div class="notes-section">
+          <p class="notes-section-label">Análisis IA</p>
+          <div class="notes-ai-chip">
+            <ion-icon name="sparkles-outline"></ion-icon>
+            <p>"{{ noteCandidate?.aiReason }}"</p>
+          </div>
+        </div>
+
+        <!-- Notes textarea -->
+        <div class="notes-section notes-section--grow">
+          <p class="notes-section-label">Nota interna</p>
+          <textarea
+            class="notes-textarea"
+            [(ngModel)]="tempNote"
+            placeholder="Agrega observaciones, impresiones o cualquier detalle relevante sobre este candidato...">
+          </textarea>
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="notes-footer">
+        <button class="notes-btn-cancel" (click)="closeNotesModal()">Cancelar</button>
+        <button class="notes-btn-save" (click)="saveNoteFromModal()">
+          <ion-icon name="checkmark-outline"></ion-icon>
+          Guardar nota
+        </button>
+      </div>
+
+    </div>
+  </ng-template>
+</ion-modal>
+
+<!-- ── Reject Modal ───────────────────────────────────────────────── -->
+<ion-modal
+  [isOpen]="showRejectModal"
+  (didDismiss)="closeRejectModal()"
+  cssClass="jl-reject-modal">
+  <ng-template>
+    <div class="reject-modal">
+
+      <button class="reject-close-btn" (click)="closeRejectModal()">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+
+      <div class="reject-icon-wrap">
+        <div class="reject-icon-ring">
+          <ion-icon name="person-remove-outline"></ion-icon>
+        </div>
+      </div>
+
+      <h2 class="reject-title">Rechazar candidato</h2>
+      <p class="reject-message">
+        ¿Estás seguro de rechazar a <strong>{{ rejectTarget?.name }}</strong>?
+        Podrás encontrarlo en el filtro "Descartados".
+      </p>
+
+      <div class="reject-candidate-row">
+        <div class="reject-avatar" [style.background]="rejectTarget?.avatarColor">
+          {{ rejectTarget?.initials }}
+        </div>
+        <div class="reject-candidate-info">
+          <p class="reject-candidate-name">{{ rejectTarget?.name }}</p>
+          <p class="reject-candidate-role">{{ rejectTarget?.title }}</p>
+        </div>
+      </div>
+
+      <div class="reject-footer">
+        <button class="reject-btn-cancel" (click)="closeRejectModal()">Cancelar</button>
+        <button class="reject-btn-confirm" (click)="confirmReject()">
+          <ion-icon name="close-circle-outline"></ion-icon>
+          Rechazar
+        </button>
+      </div>
+
+    </div>
+  </ng-template>
+</ion-modal>
+
+<!-- ── Success Modal ──────────────────────────────────────────── -->
+<ion-modal
+  [isOpen]="showSuccessModal"
+  (didDismiss)="closeSuccessModal()"
+  cssClass="jl-success-modal">
+  <ng-template>
+    <div class="success-modal">
+
+      <!-- Close -->
+      <button class="success-close-btn" (click)="closeSuccessModal()">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+
+      <!-- Check icon -->
+      <div class="success-check-wrap">
+        <div class="success-check-ring">
+          <ion-icon name="checkmark-outline"></ion-icon>
+        </div>
+      </div>
+
+      <h2 class="success-title">¡Entrevista confirmada!</h2>
+      <p class="success-subtitle">La cita ha sido agendada exitosamente</p>
+
+      <!-- Candidate row -->
+      <div class="success-candidate-row">
+        <div class="success-avatar" [style.background]="confirmedCandidate?.avatarColor">
+          {{ confirmedCandidate?.initials }}
+        </div>
+        <div class="success-candidate-info">
+          <p class="success-candidate-name">{{ confirmedCandidate?.name }}</p>
+          <p class="success-candidate-role">{{ confirmedCandidate?.title }}</p>
+        </div>
+      </div>
+
+      <!-- Date chip -->
+      <div class="success-date-chip">
+        <ion-icon name="calendar-number-outline"></ion-icon>
+        <span>{{ confirmedDate }}</span>
+      </div>
+
+      <!-- Email notice -->
+      <div class="success-email-banner">
+        <div class="success-email-icon">
+          <ion-icon name="mail-outline"></ion-icon>
+        </div>
+        <div class="success-email-text">
+          <p class="success-email-title">Correo enviado</p>
+          <p class="success-email-desc">Se envió una confirmación a {{ confirmedCandidate?.name }} con los detalles de la entrevista.</p>
+        </div>
+      </div>
+
+      <button class="success-ok-btn" (click)="closeSuccessModal()">
+        ¡Entendido!
+      </button>
+
+    </div>
+  </ng-template>
+</ion-modal>
+
+<!-- ── Schedule Interview Modal ──────────────────────────────── -->
+<ion-modal
+  [isOpen]="showScheduleModal"
+  (didDismiss)="closeScheduleModal()"
+  cssClass="jl-schedule-modal">
+  <ng-template>
+    <div class="sched-modal">
+
+      <!-- Title row -->
+      <div class="sched-titlerow">
+        <h2 class="sched-title">Agendar entrevista</h2>
+        <button class="sched-close-btn" (click)="closeScheduleModal()">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+
+      <!-- Candidate card -->
+      <div class="sched-candidate">
+        <div class="sched-avatar" [style.background]="schedulingCandidate?.avatarColor">
+          {{ schedulingCandidate?.initials }}
+        </div>
+        <div class="sched-candidate-info">
+          <p class="sched-candidate-name">{{ schedulingCandidate?.name }}</p>
+          <p class="sched-candidate-role">{{ schedulingCandidate?.title }}</p>
+          <div class="sched-candidate-tags">
+            <span class="sched-job-tag">
+              <ion-icon name="briefcase-outline"></ion-icon>
+              {{ jobTitle }}
+            </span>
+            <span class="sched-match-tag"
+              [style.color]="getScoreColor(schedulingCandidate?.score ?? 0)"
+              [style.background]="getScoreBg(schedulingCandidate?.score ?? 0)">
+              {{ schedulingCandidate?.score }}% match
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live preview of selected date -->
+      <div class="sched-preview" *ngIf="formattedSelectedDate">
+        <ion-icon name="calendar-number-outline"></ion-icon>
+        <span>{{ formattedSelectedDate }}</span>
+      </div>
+
+      <!-- PrimeNG Calendar -->
+      <div class="sched-calendar-wrap">
+        <p-datepicker
+          [(ngModel)]="schedulingDate"
+          [inline]="true"
+          [showTime]="true"
+          hourFormat="12"
+          [minDate]="minDateValue"
+          [showButtonBar]="false"
+          [firstDayOfWeek]="1"
+          styleClass="jl-datepicker">
+        </p-datepicker>
+      </div>
+
+      <!-- Footer -->
+      <div class="sched-footer">
+        <button class="sched-btn-cancel" (click)="closeScheduleModal()">Cancelar</button>
+        <button class="sched-btn-confirm" (click)="confirmSchedule()" [disabled]="!schedulingDate">
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+          Confirmar entrevista
+        </button>
+      </div>
+
+    </div>
+  </ng-template>
+</ion-modal>

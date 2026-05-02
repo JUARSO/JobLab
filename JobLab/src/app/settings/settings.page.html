@@ -1,0 +1,157 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="nav-logo">Job<span class="nav-logo-accent">Lab</span></span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="settings-content">
+
+  <!-- ── Page title ─────────────────────────────────────────── -->
+  <div class="settings-hero">
+    <h1 class="settings-hero-title">Configuración</h1>
+    <p class="settings-hero-sub">Gestiona tu plan y cuenta</p>
+  </div>
+
+  <!-- ── Plan status banner ─────────────────────────────────── -->
+  <div class="plan-banner" [class.plan-banner--none]="!planService.hasPlan" [class.plan-banner--active]="planService.hasPlan">
+    <div class="plan-banner-icon">
+      <ion-icon [name]="planService.hasPlan ? 'checkmark-circle-outline' : 'alert-circle-outline'"></ion-icon>
+    </div>
+    <div class="plan-banner-text">
+      <p class="plan-banner-title">
+        {{ planService.hasPlan ? 'Plan ' + planService.activePlan?.name + ' activo' : 'Sin plan activo' }}
+      </p>
+      <p class="plan-banner-sub">
+        {{ planService.hasPlan
+          ? formatLimit(planService.activePlan!.limits.jobs) + ' vacantes · ' + formatLimit(planService.activePlan!.limits.users) + ' usuarios'
+          : 'Selecciona un plan para empezar a publicar vacantes' }}
+      </p>
+    </div>
+    <button class="plan-banner-cancel" *ngIf="planService.hasPlan" (click)="cancelPlan()">
+      Cancelar
+    </button>
+  </div>
+
+  <!-- ── Plans ──────────────────────────────────────────────── -->
+  <div class="settings-section">
+    <p class="settings-section-label">Planes disponibles</p>
+
+    <div
+      class="plan-card"
+      *ngFor="let plan of planService.plans"
+      [class.plan-card--active]="planService.activePlanId === plan.id">
+
+      <!-- Popular badge -->
+      <div class="plan-popular-badge" *ngIf="plan.popular">
+        <ion-icon name="sparkles-outline"></ion-icon> Más popular
+      </div>
+
+      <!-- Plan header -->
+      <div class="plan-card-header">
+        <div class="plan-color-dot" [style.background]="plan.color"></div>
+        <div class="plan-card-title-wrap">
+          <h3 class="plan-card-name">{{ plan.name }}</h3>
+          <p class="plan-card-desc">{{ plan.description }}</p>
+        </div>
+        <div class="plan-price-wrap">
+          <span class="plan-price" [style.color]="plan.color">{{ plan.price }}</span>
+          <span class="plan-period">{{ plan.period }}</span>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <ul class="plan-features">
+        <li *ngFor="let f of plan.features">
+          <ion-icon name="checkmark-outline" [style.color]="plan.color"></ion-icon>
+          {{ f }}
+        </li>
+      </ul>
+
+      <!-- Action -->
+      <button
+        class="plan-btn"
+        [class.plan-btn--active]="planService.activePlanId === plan.id"
+        [style.--plan-color]="plan.color"
+        (click)="selectPlan(plan.id)">
+        <ion-icon [name]="planService.activePlanId === plan.id ? 'checkmark-circle-outline' : 'rocket-outline'"></ion-icon>
+        {{ planService.activePlanId === plan.id ? 'Plan actual' : 'Activar plan' }}
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ── Empresa ────────────────────────────────────────────── -->
+  <div class="settings-section">
+    <p class="settings-section-label">Mi empresa</p>
+
+    <div class="settings-nav-card" [routerLink]="['/tabs/profile']">
+      <div class="settings-nav-icon" style="background: rgba(108,99,255,0.1);">
+        <ion-icon name="business-outline" style="color: #6C63FF;"></ion-icon>
+      </div>
+      <div class="settings-nav-info">
+        <p class="settings-nav-title">Perfil de empresa</p>
+        <p class="settings-nav-sub">Registra o actualiza la información de tu empresa</p>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="settings-nav-chevron"></ion-icon>
+    </div>
+
+    <div class="settings-nav-card" [routerLink]="['/tabs/team']">
+      <div class="settings-nav-icon" style="background: rgba(0,212,170,0.1);">
+        <ion-icon name="people-circle-outline" style="color: #00D4AA;"></ion-icon>
+      </div>
+      <div class="settings-nav-info">
+        <p class="settings-nav-title">Equipo</p>
+        <p class="settings-nav-sub">Gestiona los miembros y sus roles</p>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="settings-nav-chevron"></ion-icon>
+    </div>
+  </div>
+
+  <!-- ── Cuenta ─────────────────────────────────────────────── -->
+  <div class="settings-section">
+    <p class="settings-section-label">Cuenta</p>
+
+    <div class="account-card">
+      <div class="account-avatar">TC</div>
+      <div class="account-info">
+        <p class="account-name">TechCorp Solutions</p>
+        <p class="account-email">admin@techcorp.com</p>
+        <span class="account-plan-badge" *ngIf="planService.hasPlan" [style.color]="planService.activePlan?.color" [style.background]="planService.activePlan?.color + '18'">
+          Plan {{ planService.activePlan?.name }}
+        </span>
+        <span class="account-plan-badge account-plan-badge--none" *ngIf="!planService.hasPlan">
+          Sin plan
+        </span>
+      </div>
+    </div>
+
+    <div class="settings-nav-card">
+      <div class="settings-nav-icon" style="background: rgba(148,163,184,0.1);">
+        <ion-icon name="lock-closed-outline" style="color: #64748b;"></ion-icon>
+      </div>
+      <div class="settings-nav-info">
+        <p class="settings-nav-title">Seguridad</p>
+        <p class="settings-nav-sub">Contraseña y autenticación</p>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="settings-nav-chevron"></ion-icon>
+    </div>
+
+    <div class="settings-nav-card settings-nav-card--danger" (click)="logout()">
+      <div class="settings-nav-icon" style="background: rgba(239,68,68,0.08);">
+        <ion-icon name="log-out-outline" style="color: #EF4444;"></ion-icon>
+      </div>
+      <div class="settings-nav-info">
+        <p class="settings-nav-title" style="color: #EF4444;">Cerrar sesión</p>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="settings-nav-chevron"></ion-icon>
+    </div>
+  </div>
+
+  <div class="jl-bottom-spacer"></div>
+
+</ion-content>

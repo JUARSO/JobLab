@@ -1,0 +1,103 @@
+<ion-app>
+
+  <ion-menu contentId="main-content" type="overlay">
+
+    <!-- Menu Header -->
+    <div class="menu-header">
+      <div class="menu-logo">Job<span>Lab</span></div>
+      <div class="menu-profile">
+        <div class="menu-avatar">TC</div>
+        <div class="menu-profile-info">
+          <p class="menu-company">TechCorp Solutions</p>
+          <span class="menu-plan-badge">Plan Pro</span>
+        </div>
+      </div>
+    </div>
+
+    <ion-content class="menu-body">
+
+      <p class="menu-section-label">Gestión</p>
+      <ion-list lines="none" class="menu-list">
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item button routerLink="/tabs/jobs" routerLinkActive="menu-item-active" class="menu-item">
+            <div class="menu-item-icon" slot="start">
+              <ion-icon name="briefcase-outline"></ion-icon>
+            </div>
+            <ion-label>Vacantes</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item button routerLink="/tabs/candidates" routerLinkActive="menu-item-active" class="menu-item">
+            <div class="menu-item-icon" slot="start">
+              <ion-icon name="people-outline"></ion-icon>
+            </div>
+            <ion-label>Candidatos</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item button routerLink="/tabs/profile" routerLinkActive="menu-item-active" class="menu-item">
+            <div class="menu-item-icon" slot="start">
+              <ion-icon name="business-outline"></ion-icon>
+            </div>
+            <ion-label>Mi Empresa</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item button routerLink="/tabs/team" routerLinkActive="menu-item-active" class="menu-item">
+            <div class="menu-item-icon" slot="start">
+              <ion-icon name="people-circle-outline"></ion-icon>
+            </div>
+            <ion-label>Equipo</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+      </ion-list>
+
+      <div class="menu-divider"></div>
+
+      <p class="menu-section-label">Cuenta</p>
+      <ion-list lines="none" class="menu-list">
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item button routerLink="/tabs/settings" routerLinkActive="menu-item-active" class="menu-item">
+            <div class="menu-item-icon menu-item-icon--muted" slot="start">
+              <ion-icon name="settings-outline"></ion-icon>
+            </div>
+            <ion-label>Configuración</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item button class="menu-item">
+            <div class="menu-item-icon menu-item-icon--muted" slot="start">
+              <ion-icon name="help-circle-outline"></ion-icon>
+            </div>
+            <ion-label>Ayuda y soporte</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="false">
+          <ion-item button class="menu-item menu-item--danger" (click)="logout()">
+            <div class="menu-item-icon menu-item-icon--danger" slot="start">
+              <ion-icon name="log-out-outline"></ion-icon>
+            </div>
+            <ion-label>Cerrar sesión</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+      </ion-list>
+
+      <div class="menu-footer">
+        <p class="menu-version">JobLab v1.0 · 2025</p>
+      </div>
+
+    </ion-content>
+  </ion-menu>
+
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+
+</ion-app>

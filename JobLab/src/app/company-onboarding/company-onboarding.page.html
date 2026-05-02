@@ -1,0 +1,711 @@
+<!-- ══════════════════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════════════════ -->
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="nav-logo">Job<span class="nav-logo-accent">Lab</span></span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button *ngIf="activeSegment === 'page'" fill="clear" class="preview-toggle-btn"
+        (click)="isPreviewMode = !isPreviewMode">
+        <ion-icon [name]="isPreviewMode ? 'create-outline' : 'eye-outline'" slot="start"></ion-icon>
+        {{ isPreviewMode ? 'Editar' : 'Vista previa' }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar class="segment-toolbar">
+    <ion-segment [(ngModel)]="activeSegment" mode="md">
+      <ion-segment-button value="info">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        <ion-label>Información</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="page">
+        <ion-icon name="browsers-outline"></ion-icon>
+        <ion-label>Página Pública</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="builder-content">
+
+  <!-- ══════════════════════════════════════════════════════
+       SEGMENT: INFORMACIÓN BÁSICA
+  ══════════════════════════════════════════════════════ -->
+  <div *ngIf="activeSegment === 'info'" class="info-tab">
+
+    <!-- Logo upload -->
+    <div class="logo-section" (click)="triggerLogoUpload()">
+      <div class="logo-ring" [style.border-color]="selectedColor">
+        <img *ngIf="logoUrl" [src]="logoUrl" class="logo-img" />
+        <ion-icon *ngIf="!logoUrl" name="business-outline" class="logo-icon"></ion-icon>
+        <div class="camera-pill" [style.background]="selectedColor">
+          <ion-icon name="camera-outline"></ion-icon><span>Logo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-cards-area">
+
+      <!-- Company data -->
+      <div class="form-card">
+        <div class="card-header-row">
+          <div class="icon-pill" style="background:rgba(108,99,255,.10)">
+            <ion-icon name="briefcase-outline" style="color:#6C63FF"></ion-icon>
+          </div>
+          <div><h2 class="card-title">Datos de la Empresa</h2><p class="card-sub">Información oficial</p></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Nombre *</label>
+          <div class="field-wrap">
+            <ion-icon name="business-outline" class="field-icon"></ion-icon>
+            <ion-input [(ngModel)]="company.name" placeholder="Ej. Tech Solutions S.A." class="field-input" standalone="false"></ion-input>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Industria *</label>
+          <div class="field-wrap">
+            <ion-icon name="layers-outline" class="field-icon"></ion-icon>
+            <ion-select [(ngModel)]="company.industry" placeholder="Selecciona" interface="action-sheet" class="field-input">
+              <ion-select-option value="tech">Tecnología &amp; Software</ion-select-option>
+              <ion-select-option value="finance">Finanzas &amp; Banca</ion-select-option>
+              <ion-select-option value="health">Salud &amp; Bienestar</ion-select-option>
+              <ion-select-option value="education">Educación</ion-select-option>
+              <ion-select-option value="retail">Retail &amp; Comercio</ion-select-option>
+              <ion-select-option value="manufacturing">Manufactura</ion-select-option>
+              <ion-select-option value="other">Otro</ion-select-option>
+            </ion-select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Descripción</label>
+          <div class="field-wrap textarea-wrap">
+            <ion-textarea [(ngModel)]="company.description" placeholder="Misión, valores, cultura..." rows="3" maxlength="300" class="field-textarea"></ion-textarea>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Sitio web</label>
+          <div class="field-wrap">
+            <ion-icon name="globe-outline" class="field-icon"></ion-icon>
+            <ion-input [(ngModel)]="company.website" placeholder="https://tuempresa.com" type="url" class="field-input"></ion-input>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand color -->
+      <div class="form-card">
+        <div class="card-header-row">
+          <div class="icon-pill" style="background:rgba(0,212,170,.10)">
+            <ion-icon name="color-palette-outline" style="color:#00D4AA"></ion-icon>
+          </div>
+          <div><h2 class="card-title">Color de Marca</h2><p class="card-sub">Se aplica a tus vacantes y perfil</p></div>
+        </div>
+        <div class="color-grid">
+          <button *ngFor="let c of brandColors" class="color-swatch" [class.selected]="selectedColor === c" [style.background]="c" (click)="selectBrandColor(c)" type="button">
+            <ion-icon *ngIf="selectedColor === c" name="checkmark" class="swatch-check"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="jl-bottom-spacer"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SEGMENT: PÁGINA PÚBLICA — EDITOR
+  ══════════════════════════════════════════════════════ -->
+  <div *ngIf="activeSegment === 'page' && !isPreviewMode" class="builder-tab">
+
+    <p class="builder-intro">
+      <ion-icon name="sparkles-outline"></ion-icon>
+      Diseña la página que verán los candidatos
+    </p>
+
+    <!-- ── SECTION BLOCK: HERO ───────────────────────────── -->
+    <div class="builder-block" [class.block-disabled]="!sections.hero.enabled">
+      <div class="block-header">
+        <div class="block-clickzone" (click)="toggleExpand('hero')">
+          <div class="block-icon-wrap" style="background:rgba(108,99,255,.12)">
+            <ion-icon name="image-outline" style="color:#6C63FF"></ion-icon>
+          </div>
+          <div class="block-label">
+            <span class="block-name">Encabezado</span>
+            <span class="block-desc">Fondo, logo y tagline principales</span>
+          </div>
+        </div>
+        <div class="block-actions" (click)="$event.stopPropagation()">
+          <ion-toggle [(ngModel)]="sections.hero.enabled" color="primary"></ion-toggle>
+        </div>
+        <button class="expand-btn" (click)="toggleExpand('hero')">
+          <ion-icon [name]="sections.hero.expanded ? 'chevron-up-outline' : 'chevron-down-outline'"></ion-icon>
+        </button>
+      </div>
+
+      <div class="block-body" *ngIf="sections.hero.expanded && sections.hero.enabled">
+
+        <div class="field-group">
+          <label class="field-label">Tipo de fondo</label>
+          <div class="bg-type-tabs">
+            <button class="bg-tab" [class.active]="hero.bgType === 'color'"    (click)="hero.bgType = 'color'"    type="button">
+              <ion-icon name="color-fill-outline"></ion-icon> Sólido
+            </button>
+            <button class="bg-tab" [class.active]="hero.bgType === 'gradient'" (click)="hero.bgType = 'gradient'" type="button">
+              <ion-icon name="contrast-outline"></ion-icon> Degradado
+            </button>
+            <button class="bg-tab" [class.active]="hero.bgType === 'image'"    (click)="triggerHeroImageUpload()" type="button">
+              <ion-icon name="image-outline"></ion-icon> Imagen
+            </button>
+          </div>
+        </div>
+
+        <!-- Color sólido -->
+        <div class="bg-panel" *ngIf="hero.bgType === 'color'">
+          <div class="color-grid">
+            <button *ngFor="let c of brandColors" class="color-swatch" [class.selected]="hero.bgColor === c" [style.background]="c" (click)="selectHeroBg(c)" type="button">
+              <ion-icon *ngIf="hero.bgColor === c" name="checkmark" class="swatch-check"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Degradado -->
+        <div class="bg-panel" *ngIf="hero.bgType === 'gradient'">
+          <div class="gradient-bar" [style.background]="getHeroBg()"></div>
+          <div class="gradient-row">
+            <div class="gradient-col">
+              <span class="field-label">Color 1</span>
+              <div class="color-grid sm">
+                <button *ngFor="let c of brandColors" class="color-swatch sm" [class.selected]="hero.bgColor === c" [style.background]="c" (click)="selectHeroBg(c)" type="button"></button>
+              </div>
+            </div>
+            <div class="gradient-col">
+              <span class="field-label">Color 2</span>
+              <div class="color-grid sm">
+                <button *ngFor="let c of brandColors" class="color-swatch sm" [class.selected]="hero.bgColor2 === c" [style.background]="c" (click)="selectHeroBg2(c)" type="button"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Imagen -->
+        <div class="bg-panel" *ngIf="hero.bgType === 'image'">
+          <div class="upload-zone" (click)="triggerHeroImageUpload()">
+            <img *ngIf="hero.bgImage" [src]="hero.bgImage" class="upload-preview" />
+            <div *ngIf="!hero.bgImage" class="upload-placeholder">
+              <ion-icon name="cloud-upload-outline"></ion-icon>
+              <span>Toca para subir imagen de fondo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top:16px">
+          <label class="field-label">Tagline / Subtítulo</label>
+          <div class="field-wrap">
+            <ion-icon name="text-outline" class="field-icon"></ion-icon>
+            <ion-input [(ngModel)]="hero.subtitle" placeholder="Ej. ✨ Innovación · Cultura · Crecimiento" class="field-input"></ion-input>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION BLOCK: CARDS ──────────────────────────── -->
+    <div class="builder-block" [class.block-disabled]="!sections.cards.enabled">
+      <div class="block-header">
+        <div class="block-clickzone" (click)="toggleExpand('cards')">
+          <div class="block-icon-wrap" style="background:rgba(0,212,170,.12)">
+            <ion-icon name="grid-outline" style="color:#00D4AA"></ion-icon>
+          </div>
+          <div class="block-label">
+            <span class="block-name">Tarjetas</span>
+            <span class="block-desc">Grid de valores o beneficios con imágenes</span>
+          </div>
+        </div>
+        <div class="block-actions" (click)="$event.stopPropagation()">
+          <ion-toggle [(ngModel)]="sections.cards.enabled" color="primary"></ion-toggle>
+        </div>
+        <button class="expand-btn" (click)="toggleExpand('cards')">
+          <ion-icon [name]="sections.cards.expanded ? 'chevron-up-outline' : 'chevron-down-outline'"></ion-icon>
+        </button>
+      </div>
+
+      <div class="block-body" *ngIf="sections.cards.expanded && sections.cards.enabled">
+
+        <div class="field-group">
+          <label class="field-label">Título de la sección</label>
+          <div class="field-wrap">
+            <ion-icon name="text-outline" class="field-icon"></ion-icon>
+            <ion-input [(ngModel)]="cardsSection.title" class="field-input"></ion-input>
+          </div>
+        </div>
+
+        <!-- Card editors -->
+        <div class="card-editor-list">
+          <div class="card-editor-item" *ngFor="let card of cardsSection.items">
+
+            <!-- Card mini-header (always visible) -->
+            <div class="card-mini-head" [ngStyle]="getCardStyle(card)">
+              <div class="card-mini-overlay">
+                <ion-icon [name]="card.icon" class="card-mini-icon"></ion-icon>
+                <span class="card-mini-title">{{ card.title }}</span>
+              </div>
+              <div class="card-mini-btns">
+                <button class="mini-btn" (click)="toggleCardExpand(card)" type="button">
+                  <ion-icon [name]="card.expanded ? 'chevron-up-outline' : 'pencil-outline'"></ion-icon>
+                </button>
+                <button class="mini-btn danger" (click)="removeCard(card.id)" type="button">
+                  <ion-icon name="trash-outline"></ion-icon>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card edit body -->
+            <div class="card-edit-body" *ngIf="card.expanded">
+
+              <div class="field-group">
+                <label class="field-label">Fondo de la tarjeta</label>
+                <div class="bg-type-tabs compact">
+                  <button class="bg-tab" [class.active]="card.bgType === 'color'"  (click)="card.bgType = 'color'"              type="button"><ion-icon name="color-fill-outline"></ion-icon> Color</button>
+                  <button class="bg-tab" [class.active]="card.bgType === 'image'"  (click)="triggerCardImageUpload(card)"        type="button"><ion-icon name="image-outline"></ion-icon> Imagen</button>
+                </div>
+                <div *ngIf="card.bgType === 'color'" class="color-grid" style="margin-top:10px">
+                  <button *ngFor="let c of brandColors" class="color-swatch" [class.selected]="card.bgColor === c" [style.background]="c" (click)="selectCardBg(card, c)" type="button">
+                    <ion-icon *ngIf="card.bgColor === c" name="checkmark" class="swatch-check"></ion-icon>
+                  </button>
+                </div>
+                <div *ngIf="card.bgType === 'image'" class="upload-zone compact" (click)="triggerCardImageUpload(card)">
+                  <img *ngIf="card.bgImage" [src]="card.bgImage" class="upload-preview" />
+                  <div *ngIf="!card.bgImage" class="upload-placeholder">
+                    <ion-icon name="image-outline"></ion-icon><span>Subir imagen</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Ícono</label>
+                <div class="icon-picker">
+                  <button *ngFor="let ic of cardIcons" class="icon-opt" [class.selected]="card.icon === ic" (click)="card.icon = ic" type="button">
+                    <ion-icon [name]="ic"></ion-icon>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Título</label>
+                <div class="field-wrap">
+                  <ion-input [(ngModel)]="card.title" placeholder="Ej. Innovación" class="field-input"></ion-input>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Descripción</label>
+                <div class="field-wrap textarea-wrap">
+                  <ion-textarea [(ngModel)]="card.description" placeholder="Describe este beneficio..." rows="2" class="field-textarea"></ion-textarea>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <button class="add-card-btn" (click)="addCard()" type="button">
+          <ion-icon name="add-circle-outline"></ion-icon> Agregar tarjeta
+        </button>
+      </div>
+    </div>
+
+    <!-- ── SECTION BLOCK: FEATURED (Card + Texto + Imagen) ── -->
+    <div class="builder-block" [class.block-disabled]="!sections.featured.enabled">
+      <div class="block-header">
+        <div class="block-clickzone" (click)="toggleExpand('featured')">
+          <div class="block-icon-wrap" style="background:rgba(255,107,157,.12)">
+            <ion-icon name="album-outline" style="color:#FF6B9D"></ion-icon>
+          </div>
+          <div class="block-label">
+            <span class="block-name">Contenido Destacado</span>
+            <span class="block-desc">Combinación imagen + texto con llamada a acción</span>
+          </div>
+        </div>
+        <div class="block-actions" (click)="$event.stopPropagation()">
+          <ion-toggle [(ngModel)]="sections.featured.enabled" color="primary"></ion-toggle>
+        </div>
+        <button class="expand-btn" (click)="toggleExpand('featured')">
+          <ion-icon [name]="sections.featured.expanded ? 'chevron-up-outline' : 'chevron-down-outline'"></ion-icon>
+        </button>
+      </div>
+
+      <div class="block-body" *ngIf="sections.featured.expanded && sections.featured.enabled">
+
+        <div class="field-group">
+          <label class="field-label">Disposición</label>
+          <div class="layout-toggle">
+            <button class="layout-btn" [class.active]="featured.layout === 'left'" (click)="featured.layout = 'left'" type="button">
+              <span class="layout-preview">
+                <span class="lp-img"></span><span class="lp-text"></span>
+              </span>
+              Imagen · Texto
+            </button>
+            <button class="layout-btn" [class.active]="featured.layout === 'right'" (click)="featured.layout = 'right'" type="button">
+              <span class="layout-preview reversed">
+                <span class="lp-text"></span><span class="lp-img"></span>
+              </span>
+              Texto · Imagen
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Imagen</label>
+          <div class="upload-zone" (click)="triggerFeaturedImageUpload()">
+            <img *ngIf="featured.image" [src]="featured.image" class="upload-preview" />
+            <div *ngIf="!featured.image" class="upload-placeholder">
+              <ion-icon name="cloud-upload-outline"></ion-icon>
+              <span>Subir imagen</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Título</label>
+          <div class="field-wrap">
+            <ion-input [(ngModel)]="featured.title" placeholder="Ej. Únete a nuestro equipo" class="field-input"></ion-input>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Texto / Descripción</label>
+          <div class="field-wrap textarea-wrap">
+            <ion-textarea [(ngModel)]="featured.body" placeholder="Descripción atractiva para candidatos..." rows="3" class="field-textarea"></ion-textarea>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Texto del botón CTA</label>
+          <div class="field-wrap">
+            <ion-icon name="link-outline" class="field-icon"></ion-icon>
+            <ion-input [(ngModel)]="featured.ctaText" placeholder="Ej. Ver vacantes" class="field-input"></ion-input>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION BLOCK: TARJETAS CON IMAGEN ─────────────── -->
+    <div class="builder-block" [class.block-disabled]="!sections.imageCards.enabled">
+      <div class="block-header">
+        <div class="block-clickzone" (click)="toggleExpand('imageCards')">
+          <div class="block-icon-wrap" style="background:rgba(33,150,243,.12)">
+            <ion-icon name="images-outline" style="color:#2196F3"></ion-icon>
+          </div>
+          <div class="block-label">
+            <span class="block-name">Contenido Destacado con Tarjetas</span>
+            <span class="block-desc">Tarjetas con imagen, título y descripción</span>
+          </div>
+        </div>
+        <div class="block-actions" (click)="$event.stopPropagation()">
+          <ion-toggle [(ngModel)]="sections.imageCards.enabled" color="primary"></ion-toggle>
+        </div>
+        <button class="expand-btn" (click)="toggleExpand('imageCards')">
+          <ion-icon [name]="sections.imageCards.expanded ? 'chevron-up-outline' : 'chevron-down-outline'"></ion-icon>
+        </button>
+      </div>
+
+      <div class="block-body" *ngIf="sections.imageCards.expanded && sections.imageCards.enabled">
+
+        <div class="field-group">
+          <label class="field-label">Título de la sección</label>
+          <div class="field-wrap">
+            <ion-icon name="text-outline" class="field-icon"></ion-icon>
+            <ion-input [(ngModel)]="imageCardsSection.title" class="field-input"></ion-input>
+          </div>
+        </div>
+
+        <div class="card-editor-list">
+          <div class="card-editor-item" *ngFor="let card of imageCardsSection.items">
+
+            <!-- Mini preview row -->
+            <div class="imgcard-mini-head">
+              <div class="imgcard-thumb"
+                [style.background-image]="card.image ? 'url(' + card.image + ')' : 'none'"
+                [class.imgcard-thumb-empty]="!card.image">
+                <ion-icon *ngIf="!card.image" name="image-outline"></ion-icon>
+              </div>
+              <span class="imgcard-mini-title">{{ card.title }}</span>
+              <div class="card-mini-btns">
+                <button class="mini-btn" (click)="toggleImageCardExpand(card)" type="button">
+                  <ion-icon [name]="card.expanded ? 'chevron-up-outline' : 'pencil-outline'"></ion-icon>
+                </button>
+                <button class="mini-btn danger" (click)="removeImageCard(card.id)" type="button">
+                  <ion-icon name="trash-outline"></ion-icon>
+                </button>
+              </div>
+            </div>
+
+            <!-- Edit form -->
+            <div class="card-edit-body" *ngIf="card.expanded">
+              <div class="field-group">
+                <label class="field-label">Imagen de la tarjeta</label>
+                <div class="upload-zone" (click)="triggerImageCardUpload(card)">
+                  <img *ngIf="card.image" [src]="card.image" class="upload-preview" />
+                  <div *ngIf="!card.image" class="upload-placeholder">
+                    <ion-icon name="cloud-upload-outline"></ion-icon>
+                    <span>Toca para subir una imagen</span>
+                  </div>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Título</label>
+                <div class="field-wrap">
+                  <ion-input [(ngModel)]="card.title" placeholder="Ej. Nuestro Equipo" class="field-input"></ion-input>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Descripción</label>
+                <div class="field-wrap textarea-wrap">
+                  <ion-textarea [(ngModel)]="card.description" rows="2" placeholder="Describe este aspecto de tu empresa..." class="field-textarea"></ion-textarea>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <button class="add-card-btn" (click)="addImageCard()" type="button">
+          <ion-icon name="add-circle-outline"></ion-icon> Agregar tarjeta
+        </button>
+      </div>
+    </div>
+
+    <!-- ── SECTION BLOCK: MÁS INFORMACIÓN ───────────────────── -->
+    <div class="builder-block" [class.block-disabled]="!sections.moreInfo.enabled">
+      <div class="block-header">
+        <div class="block-clickzone" (click)="toggleExpand('moreInfo')">
+          <div class="block-icon-wrap" style="background:rgba(76,175,80,.12)">
+            <ion-icon name="document-text-outline" style="color:#4CAF50"></ion-icon>
+          </div>
+          <div class="block-label">
+            <span class="block-name">Más Información</span>
+            <span class="block-desc">Párrafos de texto libre y estadísticas clave</span>
+          </div>
+        </div>
+        <div class="block-actions" (click)="$event.stopPropagation()">
+          <ion-toggle [(ngModel)]="sections.moreInfo.enabled" color="primary"></ion-toggle>
+        </div>
+        <button class="expand-btn" (click)="toggleExpand('moreInfo')">
+          <ion-icon [name]="sections.moreInfo.expanded ? 'chevron-up-outline' : 'chevron-down-outline'"></ion-icon>
+        </button>
+      </div>
+
+      <div class="block-body" *ngIf="sections.moreInfo.expanded && sections.moreInfo.enabled">
+
+        <div class="field-group">
+          <label class="field-label">Título de la sección</label>
+          <div class="field-wrap">
+            <ion-icon name="text-outline" class="field-icon"></ion-icon>
+            <ion-input [(ngModel)]="moreInfoSection.title" class="field-input"></ion-input>
+          </div>
+        </div>
+
+        <!-- Paragraphs -->
+        <div class="field-group">
+          <label class="field-label">Contenido de texto</label>
+          <div class="paragraph-list">
+            <div class="paragraph-item" *ngFor="let para of moreInfoSection.paragraphs">
+              <div class="field-wrap textarea-wrap para-wrap">
+                <ion-textarea [(ngModel)]="para.text" rows="3"
+                  placeholder="Escribe información sobre tu empresa..."
+                  class="field-textarea">
+                </ion-textarea>
+              </div>
+              <button class="remove-para-btn" (click)="removeParagraph(para.id)" type="button"
+                *ngIf="moreInfoSection.paragraphs.length > 1">
+                <ion-icon name="close-circle"></ion-icon>
+              </button>
+            </div>
+          </div>
+          <button class="add-para-btn" (click)="addParagraph()" type="button">
+            <ion-icon name="add-outline"></ion-icon> Agregar párrafo
+          </button>
+        </div>
+
+        <!-- Stats toggle -->
+        <div class="stats-toggle-row field-group">
+          <div>
+            <label class="field-label" style="margin:0">Mostrar estadísticas</label>
+            <p class="field-hint">Números clave de tu empresa</p>
+          </div>
+          <ion-toggle [(ngModel)]="moreInfoSection.showStats" color="primary"></ion-toggle>
+        </div>
+
+        <!-- Stats editor -->
+        <div *ngIf="moreInfoSection.showStats" class="field-group">
+          <label class="field-label">Estadísticas</label>
+          <div class="stat-editor-list">
+            <div class="stat-editor-row" *ngFor="let stat of moreInfoSection.stats">
+              <div class="field-wrap stat-val-wrap">
+                <ion-input [(ngModel)]="stat.value" placeholder="5+" class="field-input"></ion-input>
+              </div>
+              <div class="field-wrap stat-lbl-wrap">
+                <ion-input [(ngModel)]="stat.label" placeholder="Años de experiencia" class="field-input"></ion-input>
+              </div>
+              <button class="mini-btn danger" (click)="removeStat(stat.id)" type="button">
+                <ion-icon name="trash-outline"></ion-icon>
+              </button>
+            </div>
+          </div>
+          <button class="add-para-btn" (click)="addStat()" type="button">
+            <ion-icon name="add-outline"></ion-icon> Agregar estadística
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="jl-bottom-spacer"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SEGMENT: PÁGINA PÚBLICA — VISTA PREVIA
+  ══════════════════════════════════════════════════════ -->
+  <div *ngIf="activeSegment === 'page' && isPreviewMode" class="preview-tab">
+
+    <!-- Preview bar -->
+    <div class="preview-bar">
+      <ion-icon name="lock-closed-outline"></ion-icon>
+      <span class="preview-url">joblab.app/empresa/{{ company.name | lowercase | slice:0:20 }}</span>
+    </div>
+
+    <!-- ── HERO ─────────────────────────────────────────── -->
+    <div class="pub-hero" *ngIf="sections.hero.enabled" [ngStyle]="getHeroStyle()">
+      <div class="pub-hero-overlay"></div>
+      <div class="pub-hero-content">
+        <div class="pub-logo-wrap">
+          <img *ngIf="logoUrl" [src]="logoUrl" class="pub-logo-img" />
+          <ion-icon *ngIf="!logoUrl" name="business-outline" class="pub-logo-icon"></ion-icon>
+        </div>
+        <h1 class="pub-company-name">{{ company.name || 'Tu Empresa' }}</h1>
+        <p class="pub-industry-tag">{{ getIndustryLabel() }}</p>
+        <p class="pub-subtitle" *ngIf="hero.subtitle">{{ hero.subtitle }}</p>
+        <div class="pub-hero-stats">
+          <div class="pub-stat">
+            <ion-icon name="briefcase-outline"></ion-icon>
+            <span>{{ previewJobs.length }} vacantes activas</span>
+          </div>
+          <div class="pub-stat-sep">·</div>
+          <div class="pub-stat">
+            <ion-icon name="people-outline"></ion-icon>
+            <span>45+ empleados</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARDS ─────────────────────────────────────────── -->
+    <div class="pub-section pub-cards-section" *ngIf="sections.cards.enabled && cardsSection.items.length">
+      <h2 class="pub-section-title">{{ cardsSection.title }}</h2>
+      <div class="pub-cards-grid">
+        <div class="pub-card" *ngFor="let card of cardsSection.items" [ngStyle]="getCardStyle(card)">
+          <div class="pub-card-overlay">
+            <ion-icon [name]="card.icon" class="pub-card-icon"></ion-icon>
+            <h3 class="pub-card-title">{{ card.title }}</h3>
+            <p class="pub-card-desc">{{ card.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FEATURED ──────────────────────────────────────── -->
+    <div class="pub-section pub-featured" *ngIf="sections.featured.enabled" [class.layout-right]="featured.layout === 'right'">
+      <div class="pub-feat-img-wrap">
+        <img *ngIf="featured.image" [src]="featured.image" class="pub-feat-img" />
+        <div *ngIf="!featured.image" class="pub-feat-placeholder">
+          <ion-icon name="image-outline"></ion-icon>
+        </div>
+      </div>
+      <div class="pub-feat-text">
+        <h2 class="pub-feat-title">{{ featured.title }}</h2>
+        <p class="pub-feat-body">{{ featured.body }}</p>
+        <button class="pub-feat-cta" [style.background]="selectedColor">
+          {{ featured.ctaText }}
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── IMAGE CARDS ──────────────────────────────────── -->
+    <div class="pub-section pub-image-cards-section"
+      *ngIf="sections.imageCards.enabled && imageCardsSection.items.length">
+      <h2 class="pub-section-title">{{ imageCardsSection.title }}</h2>
+      <div class="pub-image-cards-scroll">
+        <div class="pub-image-card" *ngFor="let card of imageCardsSection.items">
+          <div class="pub-image-card-img"
+            [style.background-image]="card.image ? 'url(' + card.image + ')' : 'none'"
+            [class.pub-image-card-empty]="!card.image">
+            <ion-icon *ngIf="!card.image" name="image-outline" class="pub-imgcard-placeholder"></ion-icon>
+          </div>
+          <div class="pub-image-card-body">
+            <h3 class="pub-image-card-title">{{ card.title }}</h3>
+            <p class="pub-image-card-desc">{{ card.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MORE INFO ─────────────────────────────────────── -->
+    <div class="pub-section pub-more-info-section" *ngIf="sections.moreInfo.enabled">
+      <h2 class="pub-section-title">{{ moreInfoSection.title }}</h2>
+      <div class="pub-paragraphs">
+        <ng-container *ngFor="let para of moreInfoSection.paragraphs">
+          <p class="pub-paragraph" *ngIf="para.text">{{ para.text }}</p>
+        </ng-container>
+      </div>
+      <div class="pub-stats-row"
+        *ngIf="moreInfoSection.showStats && moreInfoSection.stats.length">
+        <div class="pub-stat-box" *ngFor="let stat of moreInfoSection.stats">
+          <span class="pub-stat-value" [style.color]="selectedColor">{{ stat.value }}</span>
+          <span class="pub-stat-label">{{ stat.label }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── JOB LISTINGS ──────────────────────────────────── -->
+    <div class="pub-section pub-jobs-section">
+      <div class="pub-jobs-header">
+        <h2 class="pub-section-title">Vacantes Disponibles</h2>
+        <span class="pub-jobs-badge" [style.background]="selectedColor + '18'" [style.color]="selectedColor">
+          {{ previewJobs.length }} activas
+        </span>
+      </div>
+
+      <div class="pub-job-card" *ngFor="let job of previewJobs">
+        <div class="pub-job-accent" [style.background]="job.color"></div>
+        <div class="pub-job-body">
+          <div class="pub-job-top">
+            <div>
+              <h3 class="pub-job-title">{{ job.title }}</h3>
+              <div class="pub-job-meta">
+                <span class="pub-job-dept">{{ job.dept }}</span>
+                <span class="pub-job-dot">·</span>
+                <span class="pub-job-type" [style.color]="job.color">{{ job.type }}</span>
+              </div>
+            </div>
+            <div class="pub-job-match" [style.color]="job.color" [style.background]="job.color + '14'">
+              <ion-icon name="sparkles-outline"></ion-icon>
+              <strong>{{ job.match }}%</strong>
+            </div>
+          </div>
+          <button class="pub-apply-btn" [style.border-color]="job.color + '55'" [style.color]="job.color">
+            Postularme <ion-icon name="arrow-forward-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="jl-bottom-spacer"></div>
+  </div>
+
+</ion-content>

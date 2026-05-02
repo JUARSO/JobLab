@@ -1,0 +1,304 @@
+// ─── Hero ─────────────────────────────────────────────────────────────────────
+.settings-hero {
+  padding: 20px 20px 4px;
+}
+.settings-hero-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--jl-text-primary);
+  letter-spacing: -0.5px;
+  margin: 0 0 4px;
+}
+.settings-hero-sub {
+  font-size: 13px;
+  color: var(--jl-text-muted);
+  margin: 0;
+}
+
+// ─── Plan Banner ──────────────────────────────────────────────────────────────
+.plan-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 20px 0;
+  padding: 14px 16px;
+  border-radius: var(--jl-radius-lg);
+
+  &--none {
+    background: rgba(239, 68, 68, 0.07);
+    border: 1.5px solid rgba(239, 68, 68, 0.2);
+    .plan-banner-icon ion-icon { color: #EF4444; }
+    .plan-banner-title { color: #EF4444; }
+  }
+
+  &--active {
+    background: rgba(16, 185, 129, 0.07);
+    border: 1.5px solid rgba(16, 185, 129, 0.2);
+    .plan-banner-icon ion-icon { color: #10B981; }
+    .plan-banner-title { color: #10B981; }
+  }
+}
+
+.plan-banner-icon {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.6);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  ion-icon { font-size: 22px; }
+}
+
+.plan-banner-text { flex: 1; }
+.plan-banner-title { font-size: 14px; font-weight: 700; margin: 0 0 2px; }
+.plan-banner-sub   { font-size: 12px; color: var(--jl-text-muted); margin: 0; }
+
+.plan-banner-cancel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #EF4444;
+  background: rgba(239,68,68,0.08);
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: 20px;
+  padding: 5px 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+// ─── Sections ─────────────────────────────────────────────────────────────────
+.settings-section {
+  padding: 20px 20px 0;
+}
+
+.settings-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--jl-text-muted);
+  margin: 0 0 12px;
+}
+
+// ─── Plan Cards ───────────────────────────────────────────────────────────────
+.plan-card {
+  background: var(--jl-surface);
+  border-radius: var(--jl-radius-xl);
+  box-shadow: var(--jl-shadow-md);
+  padding: 18px;
+  margin-bottom: 12px;
+  position: relative;
+  border: 2px solid transparent;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &--active {
+    border-color: var(--ion-color-primary);
+    box-shadow: 0 4px 20px rgba(108, 99, 255, 0.15);
+  }
+}
+
+.plan-popular-badge {
+  position: absolute;
+  top: -1px; right: 16px;
+  background: var(--jl-ai-gradient);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 0 0 10px 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  ion-icon { font-size: 11px; }
+}
+
+.plan-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.plan-color-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.plan-card-title-wrap { flex: 1; }
+
+.plan-card-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--jl-text-primary);
+  margin: 0 0 3px;
+  letter-spacing: -0.3px;
+}
+
+.plan-card-desc {
+  font-size: 12px;
+  color: var(--jl-text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.plan-price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.plan-price {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.plan-period {
+  font-size: 12px;
+  color: var(--jl-text-muted);
+  font-weight: 500;
+}
+
+// Features list
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--jl-text-secondary);
+
+    ion-icon {
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+  }
+}
+
+// Plan button
+.plan-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  background: var(--plan-color, #6C63FF);
+  color: #fff;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--plan-color, #6C63FF) 40%, transparent);
+  ion-icon { font-size: 16px; }
+
+  &--active {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10B981;
+    box-shadow: none;
+    cursor: default;
+  }
+}
+
+// ─── Nav Cards ────────────────────────────────────────────────────────────────
+.settings-nav-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--jl-surface);
+  border-radius: var(--jl-radius-lg);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  box-shadow: var(--jl-shadow-sm);
+  cursor: pointer;
+
+  &--danger { background: rgba(239,68,68,0.03); }
+}
+
+.settings-nav-icon {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  ion-icon { font-size: 20px; }
+}
+
+.settings-nav-info { flex: 1; }
+
+.settings-nav-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--jl-text-primary);
+  margin: 0 0 2px;
+}
+
+.settings-nav-sub {
+  font-size: 12px;
+  color: var(--jl-text-muted);
+  margin: 0;
+}
+
+.settings-nav-chevron {
+  font-size: 16px;
+  color: var(--jl-text-muted);
+}
+
+// ─── Account Card ─────────────────────────────────────────────────────────────
+.account-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--jl-surface);
+  border-radius: var(--jl-radius-lg);
+  padding: 16px;
+  margin-bottom: 10px;
+  box-shadow: var(--jl-shadow-sm);
+}
+
+.account-avatar {
+  width: 52px; height: 52px;
+  border-radius: 16px;
+  background: var(--jl-ai-gradient);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 800; color: #fff;
+  flex-shrink: 0;
+}
+
+.account-info { flex: 1; }
+
+.account-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--jl-text-primary);
+  margin: 0 0 2px;
+}
+
+.account-email {
+  font-size: 12px;
+  color: var(--jl-text-muted);
+  margin: 0 0 7px;
+}
+
+.account-plan-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 3px 10px;
+
+  &--none {
+    background: rgba(148,163,184,0.12);
+    color: #94a3b8;
+  }
+}

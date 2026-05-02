@@ -1,0 +1,227 @@
+// ─── Content background ──────────────────────────────────────────────────────
+.auth-content {
+  --background: var(--jl-surface-2);
+}
+
+// ─── Gradient strip ───────────────────────────────────────────────────────────
+.auth-header-strip {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 42%;
+  background: var(--jl-ai-gradient);
+  border-radius: 0 0 48px 48px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.auth-strip-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+
+  &--1 { width: 220px; height: 220px; top: -70px; right: -50px; }
+  &--2 { width: 130px; height: 130px; bottom: -20px; left: -30px; }
+  &--3 { width: 80px;  height: 80px;  top: 30px;   left: 40%;   background: rgba(255,255,255,0.05); }
+}
+
+// ─── Logo section ─────────────────────────────────────────────────────────────
+.auth-logo-section {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: max(56px, calc(env(safe-area-inset-top) + 40px));
+  padding-bottom: 28px;
+}
+
+.auth-logo-icon {
+  width: 68px; height: 68px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 22px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  ion-icon { font-size: 34px; color: #fff; }
+}
+
+.auth-logo-name {
+  font-size: 34px;
+  font-weight: 900;
+  color: #fff;
+  margin: 0 0 6px;
+  letter-spacing: -1px;
+}
+
+.auth-logo-accent {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.auth-logo-sub {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+  font-weight: 500;
+}
+
+// ─── Card ─────────────────────────────────────────────────────────────────────
+.auth-card {
+  position: relative;
+  z-index: 1;
+  margin: 0 20px;
+  background: var(--jl-surface);
+  border-radius: 28px;
+  padding: 24px 24px 28px;
+  box-shadow: 0 20px 60px rgba(26, 29, 58, 0.18);
+}
+
+// ─── Tabs toggle ──────────────────────────────────────────────────────────────
+.auth-tabs {
+  display: flex;
+  background: var(--jl-surface-2);
+  border-radius: 16px;
+  padding: 4px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.auth-tab-pill {
+  position: absolute;
+  top: 4px; bottom: 4px; left: 4px;
+  width: calc(50% - 4px);
+  background: var(--jl-surface);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(26, 29, 58, 0.1);
+  transition: transform 0.25s cubic-bezier(.4, 0, .2, 1);
+
+  &--right { transform: translateX(100%); }
+}
+
+.auth-tab {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--jl-text-muted);
+  transition: color 0.2s;
+
+  &--active { color: var(--jl-text-primary); }
+}
+
+// ─── Form ─────────────────────────────────────────────────────────────────────
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.auth-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--jl-text-secondary);
+}
+
+.auth-input-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--jl-surface-2);
+  border: 1.5px solid var(--jl-border);
+  border-radius: 14px;
+  padding: 0 14px;
+  gap: 10px;
+  transition: border-color 0.2s;
+
+  &:focus-within { border-color: #6C63FF; background: #fff; }
+}
+
+.auth-input-icon {
+  font-size: 18px;
+  color: var(--jl-text-muted);
+  flex-shrink: 0;
+}
+
+.auth-input-icon-right {
+  font-size: 18px;
+  color: var(--jl-text-muted);
+  flex-shrink: 0;
+  cursor: pointer;
+  margin-left: auto;
+  padding-left: 8px;
+}
+
+.auth-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  color: var(--jl-text-primary);
+  padding: 14px 0;
+  outline: none;
+  min-width: 0;
+
+  &::placeholder { color: var(--jl-text-muted); }
+}
+
+// ─── Button ───────────────────────────────────────────────────────────────────
+.auth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--jl-ai-gradient);
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(108, 99, 255, 0.38);
+  margin-top: 4px;
+  transition: opacity 0.2s, transform 0.1s;
+
+  &:active { opacity: 0.9; transform: scale(0.98); }
+
+  ion-icon { font-size: 20px; }
+
+  &--register {
+    box-shadow: 0 8px 24px rgba(0, 212, 170, 0.3);
+  }
+}
+
+// ─── Forgot & footer ──────────────────────────────────────────────────────────
+.auth-forgot {
+  text-align: center;
+  font-size: 13px;
+  color: var(--jl-text-muted);
+  margin: 0;
+}
+
+.auth-link {
+  color: #6C63FF;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--jl-text-muted);
+  padding: 20px 28px calc(32px + env(safe-area-inset-bottom));
+  position: relative;
+  z-index: 1;
+  line-height: 1.6;
+}

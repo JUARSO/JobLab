@@ -1,0 +1,196 @@
+// ─── JobLab Design System ─────────────────────────────────────────────────────
+// Inspired by modern SaaS mobile UI (eCommerce / Booking app references)
+// Primary: Electric Indigo  |  AI Accent: Mint Teal
+// ─────────────────────────────────────────────────────────────────────────────
+
+:root {
+  // ── Primary: Electric Indigo ──
+  --ion-color-primary: #6C63FF;
+  --ion-color-primary-rgb: 108, 99, 255;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #5f57e0;
+  --ion-color-primary-tint: #7b73ff;
+
+  // ── Secondary: Mint Teal ──
+  --ion-color-secondary: #00D4AA;
+  --ion-color-secondary-rgb: 0, 212, 170;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #00bb96;
+  --ion-color-secondary-tint: #1ad8b3;
+
+  // ── Tertiary: Coral Pink ──
+  --ion-color-tertiary: #FF6B9D;
+  --ion-color-tertiary-rgb: 255, 107, 157;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #e05e8a;
+  --ion-color-tertiary-tint: #ff7aa7;
+
+  // ── Success ──
+  --ion-color-success: #10B981;
+  --ion-color-success-rgb: 16, 185, 129;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #0ea372;
+  --ion-color-success-tint: #28c08e;
+
+  // ── Warning ──
+  --ion-color-warning: #F59E0B;
+  --ion-color-warning-rgb: 245, 158, 11;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-contrast-rgb: 255, 255, 255;
+  --ion-color-warning-shade: #d88b0a;
+  --ion-color-warning-tint: #f6a823;
+
+  // ── Danger ──
+  --ion-color-danger: #EF4444;
+  --ion-color-danger-rgb: 239, 68, 68;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #d23d3d;
+  --ion-color-danger-tint: #f15757;
+
+  // ── Medium / Muted ──
+  --ion-color-medium: #9CA3AF;
+  --ion-color-medium-rgb: 156, 163, 175;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #898f99;
+  --ion-color-medium-tint: #a6acb8;
+
+  // ── Light ──
+  --ion-color-light: #F7F8FC;
+  --ion-color-light-rgb: 247, 248, 252;
+  --ion-color-light-contrast: #1A1D3A;
+  --ion-color-light-contrast-rgb: 26, 29, 58;
+  --ion-color-light-shade: #d9dade;
+  --ion-color-light-tint: #f8f9fc;
+
+  // ── App Background & Surfaces ──
+  --ion-background-color: #F7F8FC;
+  --ion-background-color-rgb: 247, 248, 252;
+  --ion-text-color: #1A1D3A;
+  --ion-text-color-rgb: 26, 29, 58;
+
+  // ── Toolbar ──
+  --ion-toolbar-background: #FFFFFF;
+  --ion-toolbar-color: #1A1D3A;
+  --ion-toolbar-border-color: transparent;
+
+  // ── Tab Bar ──
+  --ion-tab-bar-background: #FFFFFF;
+  --ion-tab-bar-border-color: #F0F1F6;
+  --ion-tab-bar-color: #9CA3AF;
+  --ion-tab-bar-color-selected: #6C63FF;
+
+  // ─── Custom Design Tokens ──────────────────────────────────────────────────
+
+  // Surfaces
+  --jl-surface:    #FFFFFF;
+  --jl-surface-2:  #F7F8FC;
+  --jl-border:     #E8EBF2;
+
+  // Typography
+  --jl-text-primary:   #1A1D3A;
+  --jl-text-secondary: #6B7280;
+  --jl-text-muted:     #9CA3AF;
+
+  // AI Gradient Theme
+  --jl-ai-primary:       #6C63FF;
+  --jl-ai-secondary:     #00D4AA;
+  --jl-ai-gradient:      linear-gradient(135deg, #6C63FF 0%, #00D4AA 100%);
+  --jl-ai-surface:       rgba(108, 99, 255, 0.08);
+  --jl-ai-surface-teal:  rgba(0, 212, 170, 0.08);
+
+  // Match Score Semantic Colors
+  --jl-match-top:     #10B981;
+  --jl-match-top-bg:  rgba(16, 185, 129, 0.10);
+  --jl-match-mid:     #F59E0B;
+  --jl-match-mid-bg:  rgba(245, 158, 11, 0.10);
+  --jl-match-low:     #EF4444;
+  --jl-match-low-bg:  rgba(239, 68, 68, 0.10);
+
+  // Border Radius
+  --jl-radius-xs:   6px;
+  --jl-radius-sm:   10px;
+  --jl-radius-md:   14px;
+  --jl-radius-lg:   20px;
+  --jl-radius-xl:   24px;
+  --jl-radius-full: 9999px;
+
+  // Elevation
+  --jl-shadow-sm:      0 2px 8px  rgba(26, 29, 58, 0.06);
+  --jl-shadow-md:      0 4px 20px rgba(26, 29, 58, 0.08);
+  --jl-shadow-lg:      0 8px 32px rgba(26, 29, 58, 0.12);
+  --jl-shadow-primary: 0 8px 24px rgba(108, 99, 255, 0.30);
+  --jl-shadow-teal:    0 8px 24px rgba(0, 212, 170, 0.28);
+}
+
+// ── Ionic color class declarations ──────────────────────────────────────────
+
+.ion-color-primary {
+  --ion-color-base: var(--ion-color-primary);
+  --ion-color-base-rgb: var(--ion-color-primary-rgb);
+  --ion-color-contrast: var(--ion-color-primary-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-primary-contrast-rgb);
+  --ion-color-shade: var(--ion-color-primary-shade);
+  --ion-color-tint: var(--ion-color-primary-tint);
+}
+.ion-color-secondary {
+  --ion-color-base: var(--ion-color-secondary);
+  --ion-color-base-rgb: var(--ion-color-secondary-rgb);
+  --ion-color-contrast: var(--ion-color-secondary-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-secondary-contrast-rgb);
+  --ion-color-shade: var(--ion-color-secondary-shade);
+  --ion-color-tint: var(--ion-color-secondary-tint);
+}
+.ion-color-tertiary {
+  --ion-color-base: var(--ion-color-tertiary);
+  --ion-color-base-rgb: var(--ion-color-tertiary-rgb);
+  --ion-color-contrast: var(--ion-color-tertiary-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-tertiary-contrast-rgb);
+  --ion-color-shade: var(--ion-color-tertiary-shade);
+  --ion-color-tint: var(--ion-color-tertiary-tint);
+}
+.ion-color-success {
+  --ion-color-base: var(--ion-color-success);
+  --ion-color-base-rgb: var(--ion-color-success-rgb);
+  --ion-color-contrast: var(--ion-color-success-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-success-contrast-rgb);
+  --ion-color-shade: var(--ion-color-success-shade);
+  --ion-color-tint: var(--ion-color-success-tint);
+}
+.ion-color-warning {
+  --ion-color-base: var(--ion-color-warning);
+  --ion-color-base-rgb: var(--ion-color-warning-rgb);
+  --ion-color-contrast: var(--ion-color-warning-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-warning-contrast-rgb);
+  --ion-color-shade: var(--ion-color-warning-shade);
+  --ion-color-tint: var(--ion-color-warning-tint);
+}
+.ion-color-danger {
+  --ion-color-base: var(--ion-color-danger);
+  --ion-color-base-rgb: var(--ion-color-danger-rgb);
+  --ion-color-contrast: var(--ion-color-danger-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-danger-contrast-rgb);
+  --ion-color-shade: var(--ion-color-danger-shade);
+  --ion-color-tint: var(--ion-color-danger-tint);
+}
+.ion-color-medium {
+  --ion-color-base: var(--ion-color-medium);
+  --ion-color-base-rgb: var(--ion-color-medium-rgb);
+  --ion-color-contrast: var(--ion-color-medium-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-medium-contrast-rgb);
+  --ion-color-shade: var(--ion-color-medium-shade);
+  --ion-color-tint: var(--ion-color-medium-tint);
+}
+.ion-color-light {
+  --ion-color-base: var(--ion-color-light);
+  --ion-color-base-rgb: var(--ion-color-light-rgb);
+  --ion-color-contrast: var(--ion-color-light-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-light-contrast-rgb);
+  --ion-color-shade: var(--ion-color-light-shade);
+  --ion-color-tint: var(--ion-color-light-tint);
+}

@@ -1,0 +1,138 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="nav-logo">Job<span class="nav-logo-accent">Lab</span></span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="team-content">
+  <div class="page-wrapper">
+
+    <!-- Add Member Card -->
+    <div class="jl-section-card">
+      <div class="section-header">
+        <div class="section-icon">
+          <ion-icon name="person-add-outline"></ion-icon>
+        </div>
+        <div>
+          <h2 class="section-title">Agregar miembro</h2>
+          <p class="section-subtitle">Gestiona quién puede acceder a tu empresa</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field-group">
+          <label class="field-label">Nombre completo</label>
+          <ion-input class="jl-input" placeholder="Ej. María García" [(ngModel)]="newName"></ion-input>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Correo electrónico</label>
+          <ion-input class="jl-input" type="email" placeholder="usuario@empresa.com" [(ngModel)]="newEmail"></ion-input>
+        </div>
+
+        <div class="field-group password-field-group">
+          <label class="field-label">Contraseña temporal</label>
+          <div class="password-row">
+            <ion-input class="jl-input" placeholder="Contraseña segura" [(ngModel)]="newPassword"></ion-input>
+            <button class="gen-btn" (click)="fillGeneratedPassword()" title="Generar contraseña">
+              <ion-icon name="refresh-outline"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Rol</label>
+          <ion-select class="jl-input" [(ngModel)]="newRole" interface="popover">
+            <ion-select-option *ngFor="let role of roles" [value]="role">{{ role }}</ion-select-option>
+          </ion-select>
+        </div>
+      </div>
+
+      <button
+        class="jl-btn-primary"
+        (click)="addMember()"
+        [disabled]="!newName.trim() || !newEmail.trim() || !newPassword.trim()"
+      >
+        <ion-icon name="add-circle-outline"></ion-icon>
+        Crear usuario
+      </button>
+    </div>
+
+    <!-- Member List -->
+    <div class="members-section">
+      <div class="members-header" *ngIf="members.length > 0">
+        <h2 class="section-title">Miembros del equipo</h2>
+        <span class="members-count">{{ members.length }}</span>
+      </div>
+
+      <div class="member-grid" *ngIf="members.length > 0">
+        <div class="member-card" *ngFor="let member of members">
+          <!-- Card Header -->
+          <div class="member-card-header">
+            <div class="member-avatar" [class.avatar-admin]="member.role === 'Admin'" [class.avatar-recruiter]="member.role === 'Recruiter'">
+              {{ getMemberInitials(member.name) }}
+            </div>
+            <div class="member-info">
+              <h3 class="member-name">{{ member.name }}</h3>
+              <p class="member-email">{{ member.email }}</p>
+            </div>
+            <div class="member-status">
+              <span class="status-dot" [class.active]="member.active"></span>
+            </div>
+          </div>
+
+          <!-- Role & Status Row -->
+          <div class="member-meta">
+            <ion-chip [color]="getRoleColor(member.role)" class="role-chip">
+              <ion-label>{{ member.role }}</ion-label>
+            </ion-chip>
+            <span class="status-label" [class.active]="member.active">
+              {{ member.active ? 'Activo' : 'Inactivo' }}
+            </span>
+          </div>
+
+          <!-- Password Row -->
+          <div class="password-row-card">
+            <ion-icon name="key-outline" class="key-icon"></ion-icon>
+            <span class="password-value" [class.hidden]="!member.showPassword">
+              {{ member.showPassword ? member.password : '••••••••••' }}
+            </span>
+            <button class="icon-btn" (click)="member.showPassword = !member.showPassword">
+              <ion-icon [name]="member.showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </button>
+          </div>
+
+          <!-- Access Toggle -->
+          <div class="access-row">
+            <span class="access-label">
+              <ion-icon name="shield-checkmark-outline"></ion-icon>
+              Acceso activo
+            </span>
+            <ion-toggle [(ngModel)]="member.active" (ionChange)="saveMembers()" color="primary"></ion-toggle>
+          </div>
+
+          <!-- Remove Button -->
+          <button class="remove-btn" (click)="confirmRemoveMember(member)">
+            <ion-icon name="trash-outline"></ion-icon>
+            Eliminar miembro
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" *ngIf="members.length === 0">
+        <div class="empty-icon">
+          <ion-icon name="people-outline"></ion-icon>
+        </div>
+        <h3>Sin miembros aún</h3>
+        <p>Agrega personas para que puedan acceder a tu empresa con su rol asignado.</p>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,346 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="nav-logo">Job<span class="nav-logo-accent">Lab</span></span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" class="notif-btn">
+        <ion-icon name="notifications-outline" slot="icon-only"></ion-icon>
+        <span class="notif-dot"></span>
+      </ion-button>
+      <div class="avatar-btn">TC</div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="listings-content">
+
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="chevron-down-circle-outline"
+      pullingText="Soltar para actualizar"
+      refreshingSpinner="bubbles"
+      refreshingText="Actualizando...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <!-- ── Greeting ─────────────────────────────────────────── -->
+  <div class="greeting-section">
+    <p class="greeting-sub">Bienvenido de nuevo 👋</p>
+    <h1 class="greeting-title">TechCorp Solutions</h1>
+
+    <!-- Stats row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-value">{{ activeCount }}</span>
+        <span class="stat-label">Activas</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <span class="stat-value">{{ totalApplicants }}</span>
+        <span class="stat-label">Candidatos</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <span class="stat-value new-badge">+{{ newToday }}</span>
+        <span class="stat-label">Nuevos hoy</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Search ────────────────────────────────────────────── -->
+  <div class="search-section">
+    <div class="search-wrap">
+      <ion-icon name="search-outline" class="search-icon"></ion-icon>
+      <ion-input
+        [(ngModel)]="searchQuery"
+        placeholder="Buscar vacante, área o ciudad..."
+        class="search-input">
+      </ion-input>
+      <ion-button fill="clear" class="filter-btn">
+        <ion-icon name="options-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- ── Job List ───────────────────────────────────────────── -->
+  <div class="list-section">
+    <div class="list-header">
+      <span class="jl-section-label">Mis Vacantes</span>
+      <ion-button fill="clear" size="small" class="see-all-btn">
+        Ver todo <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+      </ion-button>
+    </div>
+
+    <div *ngIf="filteredJobs.length === 0" class="empty-state">
+      <ion-icon name="search-outline"></ion-icon>
+      <p>Sin resultados para "{{ searchQuery }}"</p>
+    </div>
+
+    <div class="job-card" *ngFor="let job of filteredJobs" [class.job-card--hidden]="!job.visible">
+      <!-- Colored left accent bar -->
+      <div class="card-accent" [style.background]="job.accentColor"></div>
+
+      <div class="card-body">
+        <!-- Header row -->
+        <div class="card-top-row">
+          <div class="dept-icon-wrap" [style.background]="job.accentColor + '18'">
+            <ion-icon name="briefcase-outline" [style.color]="job.accentColor"></ion-icon>
+          </div>
+          <div class="card-top-info">
+            <h3 class="job-title">{{ job.title }}</h3>
+            <div class="dept-row">
+              <span class="dept-tag">{{ job.department }}</span>
+              <span class="sep">·</span>
+              <span [class]="'type-badge ' + getTypeClass(job.type)">{{ job.type }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Meta row -->
+        <div class="card-meta-row">
+          <div class="meta-item">
+            <ion-icon name="location-outline"></ion-icon>
+            <span>{{ job.location }}</span>
+          </div>
+          <div class="meta-item">
+            <ion-icon name="time-outline"></ion-icon>
+            <span>{{ job.experience }}</span>
+          </div>
+          <div class="meta-item">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <span>{{ job.posted }}</span>
+          </div>
+        </div>
+
+        <div class="card-divider"></div>
+
+        <!-- Footer row: applicants + AI match -->
+        <div class="card-footer-row">
+          <div class="applicants-wrap">
+            <div class="applicant-avatars">
+              <div class="av av-1">C</div>
+              <div class="av av-2">A</div>
+              <div class="av av-3">M</div>
+            </div>
+            <div>
+              <span class="applicant-count">{{ job.applicants }} candidatos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action button -->
+        <ion-button
+          expand="block"
+          fill="outline"
+          size="small"
+          class="view-btn"
+          [style.--color]="job.accentColor"
+          [style.--border-color]="job.accentColor + '55'"
+          (click)="viewCandidates(job)">
+          <ion-icon name="people-outline" slot="start"></ion-icon>
+          Ver candidatos clasificados
+        </ion-button>
+
+        <!-- Visibility toggle -->
+        <div class="visibility-row" (click)="toggleVisibility(job)">
+          <ion-icon [name]="job.visible ? 'eye-outline' : 'eye-off-outline'" class="visibility-icon"></ion-icon>
+          <span class="visibility-label">Visible para candidatos</span>
+          <span class="visibility-pill" [class.pill-on]="job.visible" [class.pill-off]="!job.visible">
+            <span class="pill-dot"></span>
+            <span>{{ job.visible ? 'Publicada' : 'Oculta' }}</span>
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="jl-bottom-spacer"></div>
+  </div>
+</ion-content>
+
+<!-- ── FAB ───────────────────────────────────────────────────── -->
+<ion-fab vertical="bottom" horizontal="end" slot="fixed" class="add-fab">
+  <ion-fab-button class="fab-btn" (click)="openCreateModal()">
+    <ion-icon name="add-outline"></ion-icon>
+  </ion-fab-button>
+</ion-fab>
+
+<!-- ── Create Job Modal ──────────────────────────────────────── -->
+<ion-modal
+  [isOpen]="showCreateModal"
+  (didDismiss)="closeCreateModal()"
+  cssClass="jl-create-modal">
+  <ng-template>
+    <div class="create-modal">
+
+      <!-- Topbar -->
+      <div class="create-topbar">
+        <div class="create-topbar-left">
+          <div class="create-topbar-icon">
+            <ion-icon name="briefcase-outline"></ion-icon>
+          </div>
+          <h2 class="create-topbar-title">Nueva vacante</h2>
+        </div>
+        <button class="create-close-btn" (click)="closeCreateModal()">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+
+      <!-- Scrollable form -->
+      <div class="create-scroll">
+
+        <!-- Título -->
+        <div class="create-field">
+          <label class="create-label">
+            Título del puesto <span class="create-required">*</span>
+          </label>
+          <div class="create-input-wrap">
+            <ion-icon name="briefcase-outline"></ion-icon>
+            <input
+              class="create-input"
+              [(ngModel)]="newJob.title"
+              placeholder="ej. Senior Frontend Developer"
+              type="text"/>
+          </div>
+        </div>
+
+        <!-- Departamento + Experiencia -->
+        <div class="create-row">
+          <div class="create-field">
+            <label class="create-label">
+              Departamento <span class="create-required">*</span>
+            </label>
+            <div class="create-input-wrap">
+              <ion-icon name="business-outline"></ion-icon>
+              <input
+                class="create-input"
+                [(ngModel)]="newJob.department"
+                placeholder="ej. Ingeniería"
+                type="text"/>
+            </div>
+          </div>
+          <div class="create-field">
+            <label class="create-label">Experiencia</label>
+            <div class="create-input-wrap">
+              <ion-icon name="time-outline"></ion-icon>
+              <input
+                class="create-input"
+                [(ngModel)]="newJob.experience"
+                placeholder="ej. 3–5 años"
+                type="text"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ubicación -->
+        <div class="create-field">
+          <label class="create-label">
+            Ubicación <span class="create-required">*</span>
+          </label>
+          <div class="create-input-wrap">
+            <ion-icon name="location-outline"></ion-icon>
+            <input
+              class="create-input"
+              [(ngModel)]="newJob.location"
+              placeholder="ej. Ciudad de México / LATAM"
+              type="text"/>
+          </div>
+        </div>
+
+        <!-- Tipo de trabajo -->
+        <div class="create-field">
+          <label class="create-label">Modalidad</label>
+          <div class="create-type-group">
+            <button
+              class="create-type-btn"
+              [class.active]="newJob.type === 'Remoto'"
+              (click)="newJob.type = 'Remoto'">
+              <ion-icon name="globe-outline"></ion-icon>
+              Remoto
+            </button>
+            <button
+              class="create-type-btn"
+              [class.active]="newJob.type === 'Híbrido'"
+              (click)="newJob.type = 'Híbrido'">
+              <ion-icon name="git-merge-outline"></ion-icon>
+              Híbrido
+            </button>
+            <button
+              class="create-type-btn"
+              [class.active]="newJob.type === 'Presencial'"
+              (click)="newJob.type = 'Presencial'">
+              <ion-icon name="business-outline"></ion-icon>
+              Presencial
+            </button>
+          </div>
+        </div>
+
+        <!-- Descripción -->
+        <div class="create-field create-field--grow">
+          <label class="create-label">Descripción del puesto</label>
+          <textarea
+            class="create-textarea"
+            [(ngModel)]="newJob.description"
+            placeholder="Describe las responsabilidades, requisitos y beneficios del puesto...">
+          </textarea>
+        </div>
+
+        <!-- Palabras clave -->
+        <div class="create-field">
+          <label class="create-label">
+            <ion-icon name="sparkles-outline" style="vertical-align: middle; margin-right: 4px; color: #6C63FF;"></ion-icon>
+            Palabras clave para IA
+          </label>
+          <p class="create-hint">El algoritmo usará estas palabras para identificar candidatos compatibles. Presiona Enter o coma para agregar.</p>
+
+          <div class="keyword-input-wrap" [class.has-chips]="newJob.keywords.length > 0">
+            <div class="keyword-chips" *ngIf="newJob.keywords.length > 0">
+              <span class="keyword-chip" *ngFor="let kw of newJob.keywords; let i = index">
+                {{ kw }}
+                <button class="keyword-chip-remove" (click)="removeKeyword(i)">
+                  <ion-icon name="close-outline"></ion-icon>
+                </button>
+              </span>
+            </div>
+            <input
+              class="keyword-input"
+              [(ngModel)]="keywordInput"
+              (keydown)="addKeyword($event)"
+              placeholder="{{ newJob.keywords.length === 0 ? 'ej. React, TypeScript, Node.js...' : 'Agregar más...' }}"
+              type="text"/>
+          </div>
+        </div>
+
+        <!-- Color de identificación -->
+        <div class="create-field">
+          <label class="create-label">Color de identificación</label>
+          <div class="create-colors">
+            <button
+              *ngFor="let color of accentColors"
+              class="create-color-btn"
+              [class.selected]="newJob.accentColor === color"
+              [style.background]="color"
+              (click)="newJob.accentColor = color">
+              <ion-icon name="checkmark-outline" *ngIf="newJob.accentColor === color"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="create-footer">
+        <button class="create-btn-cancel" (click)="closeCreateModal()">Cancelar</button>
+        <button class="create-btn-save" (click)="createJob()" [disabled]="!canCreate">
+          <ion-icon name="add-circle-outline"></ion-icon>
+          Crear vacante
+        </button>
+      </div>
+
+    </div>
+  </ng-template>
+</ion-modal>

@@ -1,0 +1,7 @@
+{
+  "name": "JobLab",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

@@ -1,0 +1,385 @@
+/* ── Ionic required imports ─────────────────────────────────────────────────── */
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+
+/* ── Global Base ─────────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+ion-content {
+  --background: var(--jl-surface-2);
+}
+
+ion-header ion-toolbar {
+  --background: var(--jl-surface);
+  --border-width: 0;
+  box-shadow: var(--jl-shadow-sm);
+}
+
+ion-tab-bar {
+  height: 68px;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--jl-border);
+  box-shadow: 0 -4px 20px rgba(26, 29, 58, 0.06);
+}
+
+ion-tab-button {
+  --color: var(--jl-text-muted);
+  --color-selected: var(--ion-color-primary);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+/* ── Typography Utilities ───────────────────────────────────────────────────── */
+.jl-h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--jl-text-primary);
+  line-height: 1.2;
+}
+.jl-h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--jl-text-primary);
+}
+.jl-h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--jl-text-primary);
+}
+.jl-body {
+  font-size: 14px;
+  color: var(--jl-text-secondary);
+  line-height: 1.5;
+}
+.jl-caption {
+  font-size: 12px;
+  color: var(--jl-text-muted);
+  line-height: 1.4;
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────────── */
+.jl-card {
+  background: var(--jl-surface);
+  border-radius: var(--jl-radius-lg);
+  box-shadow: var(--jl-shadow-md);
+  overflow: hidden;
+}
+
+/* ── Badge ──────────────────────────────────────────────────────────────────── */
+.jl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--jl-radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+
+  &.badge-primary   { background: var(--jl-ai-surface);       color: var(--jl-ai-primary); }
+  &.badge-success   { background: var(--jl-match-top-bg);     color: var(--jl-match-top); }
+  &.badge-warning   { background: var(--jl-match-mid-bg);     color: var(--jl-match-mid); }
+  &.badge-danger    { background: var(--jl-match-low-bg);     color: var(--jl-match-low); }
+  &.badge-teal      { background: var(--jl-ai-surface-teal);  color: var(--jl-ai-secondary); }
+}
+
+/* ── AI Gradient Button ─────────────────────────────────────────────────────── */
+.jl-btn-ai {
+  --background: var(--jl-ai-gradient);
+  --background-hover: var(--jl-ai-gradient);
+  --background-activated: var(--jl-ai-gradient);
+  --box-shadow: var(--jl-shadow-primary);
+  --border-radius: var(--jl-radius-md);
+  --color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* ── Primary Solid Button ───────────────────────────────────────────────────── */
+.jl-btn-primary {
+  --background: var(--ion-color-primary);
+  --box-shadow: var(--jl-shadow-primary);
+  --border-radius: var(--jl-radius-md);
+  --color: #ffffff;
+  font-weight: 600;
+  height: 52px;
+}
+
+/* ── Outline Button ─────────────────────────────────────────────────────────── */
+.jl-btn-outline {
+  --border-radius: var(--jl-radius-md);
+  --border-color: var(--jl-border);
+  --border-width: 1.5px;
+  --color: var(--jl-text-primary);
+  --background: transparent;
+  font-weight: 500;
+  height: 44px;
+}
+
+/* ── Section Label ──────────────────────────────────────────────────────────── */
+.jl-section-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--jl-text-muted);
+  margin-bottom: 12px;
+}
+
+/* ── Divider ────────────────────────────────────────────────────────────────── */
+.jl-divider {
+  height: 1px;
+  background: var(--jl-border);
+  margin: 0 20px;
+}
+
+/* ── Skill Tag ──────────────────────────────────────────────────────────────── */
+.jl-skill-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--jl-radius-xs);
+  background: var(--jl-surface-2);
+  border: 1px solid var(--jl-border);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--jl-text-secondary);
+  white-space: nowrap;
+}
+
+/* ── Safe bottom spacer ─────────────────────────────────────────────────────── */
+.jl-bottom-spacer {
+  height: calc(96px + env(safe-area-inset-bottom));
+}
+
+/* ── Toast ──────────────────────────────────────────────────────────────────── */
+.jl-toast {
+  --border-radius: 14px;
+  --box-shadow: 0 8px 24px rgba(26, 29, 58, 0.15);
+  --min-width: 280px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+
+.jl-toast-undo::part(button) {
+  font-size: 13px;
+  font-weight: 700;
+  color: #a78bfa;
+  padding: 0 4px 0 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.jl-toast-plan::part(button) {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  padding: 0 4px 0 12px;
+  border-left: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+/* ── Create Job Modal ───────────────────────────────────────────────────────── */
+.jl-create-modal {
+  --backdrop-opacity: 0.5;
+  --width: 92vw;
+  --height: 88vh;
+  --border-radius: 20px;
+  --box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+}
+.jl-create-modal::part(content) {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* ── All modals: centered iOS-alert style ───────────────────────────────────── */
+.jl-schedule-modal,
+.jl-notes-modal,
+.jl-reject-modal,
+.jl-success-modal {
+  --backdrop-opacity: 0.5;
+  --border-radius: 20px;
+  --box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+}
+
+.jl-schedule-modal {
+  --width: 360px;
+  --height: auto;
+}
+
+.jl-notes-modal {
+  --width: 92vw;
+  --height: 88vh;
+}
+
+.jl-reject-modal,
+.jl-success-modal {
+  --width: 310px;
+  --height: auto;
+}
+
+.jl-schedule-modal::part(content),
+.jl-notes-modal::part(content),
+.jl-reject-modal::part(content),
+.jl-success-modal::part(content) {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* ── PrimeNG DatePicker — JobLab color overrides ────────────────────────────── */
+:root {
+  --p-primary-50:  #f0efff;
+  --p-primary-100: #dddcfe;
+  --p-primary-200: #bcbafd;
+  --p-primary-300: #9a97fb;
+  --p-primary-400: #7975fa;
+  --p-primary-500: #6C63FF;
+  --p-primary-600: #5550d9;
+  --p-primary-700: #3e3db3;
+  --p-primary-800: #282a8c;
+  --p-primary-900: #121766;
+  --p-primary-950: #060a40;
+  --p-datepicker-border-radius: 14px;
+}
+
+.jl-datepicker {
+  width: 100%;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.jl-datepicker .p-datepicker-panel {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  padding: 4px 0;
+  width: 100%;
+}
+
+.jl-datepicker .p-datepicker-header {
+  background: transparent;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 6px 8px 10px;
+}
+
+.jl-datepicker .p-datepicker-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.jl-datepicker .p-datepicker-day-view {
+  padding: 4px 8px;
+}
+
+.jl-datepicker .p-datepicker-day-cell .p-datepicker-day {
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  width: 36px;
+  height: 36px;
+}
+
+.jl-datepicker .p-datepicker-day-cell .p-datepicker-day:hover {
+  background: rgba(108, 99, 255, 0.08);
+  color: #6C63FF;
+}
+
+.jl-datepicker .p-datepicker-day-cell .p-datepicker-day.p-datepicker-day-selected {
+  background: #6C63FF;
+  color: #fff;
+  font-weight: 700;
+}
+
+.jl-datepicker .p-datepicker-day-cell .p-datepicker-day.p-datepicker-today:not(.p-datepicker-day-selected) {
+  background: rgba(108, 99, 255, 0.1);
+  color: #6C63FF;
+  font-weight: 700;
+}
+
+.jl-datepicker .p-datepicker-weekday {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.jl-datepicker .p-datepicker-timepicker {
+  border-top: 1px solid #f1f5f9;
+  padding: 8px;
+}
+
+.jl-datepicker .p-datepicker-time-picker {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  gap: 4px;
+}
+
+/* ── Alert ──────────────────────────────────────────────────────────────────── */
+.jl-alert {
+  --border-radius: 20px;
+  --backdrop-opacity: 0.4;
+
+  .alert-head {
+    padding-bottom: 4px;
+  }
+
+  .alert-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .alert-message {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.5;
+  }
+
+  .alert-btn-danger {
+    color: #ef4444 !important;
+    font-weight: 600;
+  }
+}
+
+/* ── Nav Logo (shared across all toolbars) ──────────────────────────────────── */
+.nav-logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--jl-text-primary);
+}
+.nav-logo-accent {
+  color: var(--ion-color-primary);
+}
+
+/* ── Desktop styles ─────────────────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  ion-menu {
+    --width: 250px;
+  }
+
+  ion-content {
+    --padding-start: 16px;
+    --padding-end: 16px;
+  }
+
+  /* Centrar contenido para escritorio */
+  .desktop-centered {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
